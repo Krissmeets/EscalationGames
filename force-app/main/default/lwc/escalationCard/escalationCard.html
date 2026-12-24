@@ -1,0 +1,54 @@
+<template>
+    <article class="slds-card slds-card_boundary slds-var-p-around_small">
+        <template lwc:if={hasGames}>
+            <p class="slds-text-title_caps slds-text-color_weak slds-var-m-bottom_x-small">Play a game while you wait</p>
+            <!-- slds-col without a size splits the row evenly, so button width follows the number of games -->
+            <div class="slds-grid slds-gutters_x-small slds-var-m-bottom_small" role="group" aria-label="Games">
+                <template for:each={gameOptions} for:item="game">
+                    <div key={game.value} class="slds-col">
+                        <lightning-button
+                            label={game.label}
+                            variant={game.variant}
+                            aria-pressed={game.ariaPressed}
+                            data-game={game.value}
+                            stretch
+                            onclick={handleGameClick}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <div class="slds-media slds-media_center slds-border_top slds-var-p-top_small" aria-live="polite">
+            <div class="slds-media__figure">
+                <lightning-icon icon-name="utility:clock" alternative-text="Wait time" size="small"></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <p class="slds-text-title_caps slds-text-color_weak">Wait time</p>
+                <p class="slds-text-body_regular"><strong>{waitText}</strong></p>
+            </div>
+            <div class="slds-media__figure slds-media__figure_reverse">
+                <lightning-button
+                    variant="brand"
+                    label="Connect"
+                    onclick={handleConnect}
+                    disabled={isSubmitting}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <div class="slds-var-m-top_small">
+            <template lwc:if={isPong}>
+                <c-paddle-game messaging-session-id={messagingSessionId}></c-paddle-game>
+            </template>
+            <template lwc:elseif={isSnake}>
+                <c-snake-game messaging-session-id={messagingSessionId}></c-snake-game>
+            </template>
+        </div>
+
+        <!-- Debug: shows the MessagingSession Id passed in from the agent -->
+        <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_small">
+            Messaging session: {messagingSessionIdText}
+        </p>
+    </article>
+</template>

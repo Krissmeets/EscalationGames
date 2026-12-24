@@ -1,0 +1,74 @@
+<template>
+    <div class="slds-var-p-top_x-small">
+        <div class="slds-var-m-bottom_x-small">
+            <lightning-radio-group
+                name="difficulty"
+                label="Difficulty"
+                type="button"
+                options={difficultyOptions}
+                value={difficulty}
+                disabled={isPlaying}
+                onchange={handleDifficultyChange}>
+            </lightning-radio-group>
+        </div>
+
+        <div class="slds-grid slds-grid_align-spread slds-text-body_small slds-text-color_weak">
+            <span>Round {round} · Game {gameNumber}/{gamesPerRound}</span>
+            <span>Rounds won: you {playerRounds}, computer {cpuRounds}</span>
+        </div>
+        <p class="score slds-text-align_center slds-var-m-vertical_xx-small">
+            <span class="score-player">You {playerScore}</span>
+            <span class="slds-var-p-horizontal_small">:</span>
+            <span class="score-cpu">{cpuScore} Computer</span>
+        </p>
+
+        <div class="court-wrapper">
+            <div
+                class="court"
+                tabindex="0"
+                lwc:ref="court"
+                role="application"
+                aria-label="Paddle Ball court. Use the up and down arrow keys to move your paddle on the left."
+                onkeydown={handleKeyDown}
+                onkeyup={handleKeyUp}
+                onblur={handleBlur}>
+                <canvas lwc:ref="canvas" width="300" height="200"></canvas>
+            </div>
+            <template lwc:if={showStartButton}>
+                <div class="overlay">
+                    <lightning-button label={startLabel} variant="brand" onclick={handleStart}></lightning-button>
+                </div>
+            </template>
+        </div>
+
+        <div class="touch-controls" role="group" aria-label="Paddle controls">
+            <button
+                type="button"
+                class="pad-button"
+                data-direction="up"
+                aria-label="Move paddle up"
+                onpointerdown={handlePadDown}
+                onpointerup={handlePadUp}
+                onpointercancel={handlePadUp}
+                oncontextmenu={handleContextMenu}>
+                <span aria-hidden="true">▲</span>
+            </button>
+            <button
+                type="button"
+                class="pad-button"
+                data-direction="down"
+                aria-label="Move paddle down"
+                onpointerdown={handlePadDown}
+                onpointerup={handlePadUp}
+                onpointercancel={handlePadUp}
+                oncontextmenu={handleContextMenu}>
+                <span aria-hidden="true">▼</span>
+            </button>
+        </div>
+
+        <p class="slds-text-body_small slds-var-m-top_xx-small" aria-live="polite">{statusMessage}</p>
+        <template lwc:if={saveError}>
+            <p class="slds-text-body_small slds-text-color_error">{saveError}</p>
+        </template>
+    </div>
+</template>

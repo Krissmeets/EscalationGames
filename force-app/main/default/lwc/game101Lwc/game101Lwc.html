@@ -1,0 +1,29 @@
+<template>
+ <article class="slds-card slds-card_boundary slds-var-p-around_small">
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-var-m-bottom_small">
+            <div class="slds-media slds-media_center">
+                <div class="slds-media__figure">
+                    <lightning-icon
+                        icon-name="standard:shipment"
+                        alternative-text="Game"
+                        size="small">
+                    </lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-text-heading_small slds-truncate" title={gameName}>
+                        Game {gameName}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-border_top slds-var-p-top_small">
+            <div class="slds-col slds-size_1-of-2">
+                <p class="slds-text-title_caps slds-text-color_weak">Status</p>
+                <p class="slds-text-body_regular slds-var-m-top_xx-small">
+                    <strong>{gameStatus}</strong>
+                </p>
+            </div>
+        </div>
+    </article>   
+</template>

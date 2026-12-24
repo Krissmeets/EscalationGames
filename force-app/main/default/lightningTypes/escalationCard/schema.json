@@ -1,0 +1,5 @@
+{
+  "title": "Escalation Details",
+  "description": "Wait time and games a customer can play while waiting for a live agent.",
+  "lightning:type": "@apexClassType/c__EscalationDetails"
+}

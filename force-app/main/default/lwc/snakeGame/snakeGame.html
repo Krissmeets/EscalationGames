@@ -1,0 +1,52 @@
+<template>
+    <div class="slds-var-p-top_x-small">
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-var-m-bottom_x-small">
+            <div>
+                <p class="slds-text-heading_small">Level {levelNumber} of {levelCount}: {levelName}</p>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    Food {eaten}/{foodToClear} · Time {timeText} · Retries {retries}
+                </p>
+            </div>
+            <template lwc:if={isPlaying}>
+                <lightning-button label="Pause" icon-name="utility:pause" onclick={handlePause}></lightning-button>
+            </template>
+        </div>
+
+        <div class="court-wrapper">
+            <div
+                class="court"
+                tabindex="0"
+                lwc:ref="court"
+                role="application"
+                aria-label="Snake court. Use the arrow keys to steer the snake."
+                onkeydown={handleKeyDown}>
+                <canvas lwc:ref="canvas" width="300" height="200"></canvas>
+            </div>
+            <template lwc:if={showButton}>
+                <div class="overlay">
+                    <lightning-button label={buttonLabel} variant="brand" onclick={handleButton}></lightning-button>
+                </div>
+            </template>
+        </div>
+
+        <div class="touch-controls" role="group" aria-label="Snake controls">
+            <button type="button" class="pad-button pad-up" data-key="ArrowUp" aria-label="Turn up" onpointerdown={handlePadPress} oncontextmenu={handleContextMenu}>
+                <span aria-hidden="true">▲</span>
+            </button>
+            <button type="button" class="pad-button pad-left" data-key="ArrowLeft" aria-label="Turn left" onpointerdown={handlePadPress} oncontextmenu={handleContextMenu}>
+                <span aria-hidden="true">◀</span>
+            </button>
+            <button type="button" class="pad-button pad-down" data-key="ArrowDown" aria-label="Turn down" onpointerdown={handlePadPress} oncontextmenu={handleContextMenu}>
+                <span aria-hidden="true">▼</span>
+            </button>
+            <button type="button" class="pad-button pad-right" data-key="ArrowRight" aria-label="Turn right" onpointerdown={handlePadPress} oncontextmenu={handleContextMenu}>
+                <span aria-hidden="true">▶</span>
+            </button>
+        </div>
+
+        <p class="slds-text-body_small slds-var-m-top_xx-small" aria-live="polite">{statusMessage}</p>
+        <template lwc:if={saveError}>
+            <p class="slds-text-body_small slds-text-color_error">{saveError}</p>
+        </template>
+    </div>
+</template>

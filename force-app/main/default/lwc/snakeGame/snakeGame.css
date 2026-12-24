@@ -1,0 +1,84 @@
+.court {
+    border: 4px solid #6c5eb5;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.court:focus {
+    outline: 2px solid #0176d3;
+    outline-offset: 2px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* On-screen controls: only on touch screens, where there is no keyboard */
+.touch-controls {
+    display: none;
+}
+
+@media (pointer: coarse), (hover: none) {
+    .touch-controls {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas:
+            '. up .'
+            'left down right';
+        gap: 0.5rem;
+        max-width: 15rem;
+        margin: 0.5rem auto 0;
+    }
+}
+
+.pad-up {
+    grid-area: up;
+}
+
+.pad-left {
+    grid-area: left;
+}
+
+.pad-down {
+    grid-area: down;
+}
+
+.pad-right {
+    grid-area: right;
+}
+
+.pad-button {
+    min-height: 3.25rem;
+    border: 1px solid #c9c9c9;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    color: #0176d3;
+    font-size: 1.5rem;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pad-button:active {
+    background: #eef4ff;
+}
+
+/* The action button (Start, Retry, ...) sits in the middle of the court and goes away while playing */
+.court-wrapper {
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 0.25rem;
+}

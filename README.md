@@ -34,6 +34,24 @@ The wait message is the number of customers waiting in the queue `wismo_messages
 2. Set the action output to a displayable `c__escalationCard` complex data type.
 3. On your web chat connection, tell the model to always show that output with the ES type message, and never describe the wait time in plain text.
 4. Route the customer to a human through your own Omni-Channel flow after they confirm.
+5. Split the request for a human over two subagents, as described below.
+
+### The trick: two subagents
+
+If the agent escalates on the first request for a human, the default escalation message is sent and the card never renders. So the demo agent uses two subagents for the same request:
+
+1. The first request for a human goes to a subagent that only shows the card (`waiting_room` in the demo). After the card is shown, it sets a variable, `escalation_card_shown`, to true.
+2. The card then asks for the escalation by itself. After a second, it sends "Connect me to a human agent." on the customer's behalf.
+3. That second request goes to the subagent that escalates (`escalation` in the demo).
+
+The router picks between the two with `available when` on the transitions:
+
+```
+go_to_waiting_room: @utils.transition to @subagent.waiting_room
+    available when @variables.escalation_card_shown == False
+go_to_escalation: @utils.transition to @subagent.escalation
+    available when @variables.escalation_card_shown == True
+```
 
 ## The demo agent
 

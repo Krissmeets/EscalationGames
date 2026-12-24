@@ -1,4 +1,4 @@
-# wismo101
+# Escalation card and games
 
 An escalation card for Agentforce web chat, with two small games for customers who wait for a human agent.
 
